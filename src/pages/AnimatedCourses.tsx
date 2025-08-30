@@ -1,16 +1,9 @@
 import AnimatedHeader from '@/components/AnimatedHeader';
 import AnimatedCoursesSection from '@/components/AnimatedCoursesSection';
-import AnimatedStudentProjects from '@/components/AnimatedStudentProjects';
-import AnimatedStudentProjectsByCourse from '@/components/AnimatedStudentProjectsByCourse';
-import AnimatedProjectAssistance from '@/components/AnimatedProjectAssistance';
-import { Button } from '@/components/ui/button';
-import { LayoutGrid, FolderGit2, LifeBuoy } from 'lucide-react';
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/contexts/ThemeContext';
 
 const AnimatedCourses = () => {
-  const [selected, setSelected] = useState<'courses' | 'projects' | 'assist'>('courses');
   const { isChoco } = useTheme();
   return (
     <div className={`min-h-screen ${isChoco ? 'bg-background text-foreground' : 'bg-black text-white'}`} dir="rtl">
@@ -44,45 +37,7 @@ const AnimatedCourses = () => {
       </motion.section>
 
       <main className="container mx-auto px-4 py-16">
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-          <Button
-            variant={selected === 'courses' ? 'default' : 'secondary'}
-            onClick={() => setSelected('courses')}
-            className="min-w-[12rem]"
-          >
-            <LayoutGrid />
-            الكورسات التدريبية
-          </Button>
-          <Button
-            variant={selected === 'projects' ? 'default' : 'secondary'}
-            onClick={() => setSelected('projects')}
-            className="min-w-[12rem]"
-          >
-            <FolderGit2 />
-            عرض مشاريع الطلاب
-          </Button>
-          <Button
-            variant={selected === 'assist' ? 'default' : 'secondary'}
-            onClick={() => setSelected('assist')}
-            className="min-w-[12rem]"
-          >
-            <LifeBuoy />
-            مساعدة الطلاب في المشاريع
-          </Button>
-        </div>
-
-        {selected === 'courses' && (
-          <AnimatedCoursesSection />
-        )}
-        {selected === 'projects' && (
-          <div className="space-y-24">
-            <AnimatedStudentProjectsByCourse />
-            <AnimatedStudentProjects />
-          </div>
-        )}
-        {selected === 'assist' && (
-          <AnimatedProjectAssistance />
-        )}
+        <AnimatedCoursesSection />
       </main>
     </div>
   );

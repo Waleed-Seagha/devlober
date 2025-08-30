@@ -52,41 +52,43 @@
   }
 
   .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
+    /* Dark chocolate theme - rich browns and warm tones */
+    --background: 25 20% 8%; /* Very dark chocolate brown #1A1410 */
+    --foreground: 30 15% 85%; /* Warm cream #D4C4B0 */
 
-    --card: 0 0% 0%;
-    --card-foreground: 0 0% 100%;
+    --card: 25 18% 12%; /* Dark brown card #211C16 */
+    --card-foreground: 30 15% 85%;
 
-    --popover: 0 0% 0%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 25 18% 12%;
+    --popover-foreground: 30 15% 85%;
 
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
+    --primary: 30 25% 65%; /* Warm golden brown #B8956A */
+    --primary-foreground: 25 20% 8%;
 
-    --secondary: 0 0% 7%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 25 15% 20%; /* Medium dark brown #362E26 */
+    --secondary-foreground: 30 15% 85%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 80%;
+    --muted: 25 15% 18%; /* Muted brown #322A22 */
+    --muted-foreground: 30 10% 70%; /* Muted cream #ADA090 */
 
-    --accent: 0 0% 12%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 30 20% 25%; /* Accent brown #453A2E */
+    --accent-foreground: 30 15% 85%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 0%;
+    --destructive: 0 62.8% 50%; /* Softer red for dark theme */
+    --destructive-foreground: 30 15% 85%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 0 0% 100%;
-    --sidebar-background: 0 0% 0%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 0 0% 100%;
+    --border: 25 12% 25%; /* Border brown #423A32 */
+    --input: 25 12% 25%;
+    --ring: 30 25% 65%; /* Golden brown ring */
+
+    --sidebar-background: 25 20% 10%; /* Slightly lighter than main bg #1D1712 */
+    --sidebar-foreground: 30 15% 85%;
+    --sidebar-primary: 30 25% 65%;
+    --sidebar-primary-foreground: 25 20% 8%;
+    --sidebar-accent: 25 15% 18%;
+    --sidebar-accent-foreground: 30 15% 85%;
+    --sidebar-border: 25 12% 25%;
+    --sidebar-ring: 30 25% 65%;
   }
 
   /* Choco (light classy) theme */
