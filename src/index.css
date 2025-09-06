@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom fonts are imported from src/lib/fonts.css */
+
 @layer base {
   :root {
     --background: 0 0% 0%;
@@ -142,7 +144,15 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
-    font-family: 'Montserrat', 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    @apply bg-background text-foreground;
+    font-family: var(--font-baskerville), var(--font-myriad), 'Times New Roman', serif;
   }
+
+  /* Fonts are automatically applied based on language and direction */
+  /* See src/lib/fonts.css for detailed font configurations */
+}
+
+@layer components {
+  /* Font utility classes are defined in src/lib/fonts.css */
+  /* Use .font-baskerville, .font-myriad, .text-display, .text-heading, etc. */
 }

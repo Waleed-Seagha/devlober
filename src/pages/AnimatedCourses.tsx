@@ -18,7 +18,7 @@ const AnimatedCourses = () => {
       >
         <div className="container mx-auto px-4 text-center">
           <motion.h1
-            className="text-6xl font-bold mb-6"
+            className="text-6xl font-bold mb-6 font-baskerville"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -26,7 +26,7 @@ const AnimatedCourses = () => {
             الكورسات والتدريب
           </motion.h1>
           <motion.p
-            className="text-xl text-gray-400 max-w-3xl mx-auto"
+            className="text-xl text-gray-400 max-w-3xl mx-auto font-myriad"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}

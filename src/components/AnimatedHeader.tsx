@@ -1,4 +1,4 @@
-import { Building2, Menu, X, Home, GraduationCap, Languages, Sun, Moon } from 'lucide-react';
+import { Building2, Menu, X, Home, GraduationCap, Languages, Sun, Moon, Settings } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import LanguageToggle from './ui/language-toggle';
 import ThemeToggle from './ThemeToggle';
@@ -55,7 +55,7 @@ const AnimatedHeader = () => {
             </motion.div>
             <div>
               <motion.h1 
-                className="text-2xl font-bold text-primary-foreground"
+                className="text-2xl font-bold text-primary-foreground font-baskerville"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
@@ -63,7 +63,7 @@ const AnimatedHeader = () => {
                 xbuild
               </motion.h1>
               <motion.p 
-                className="text-primary-foreground/80 text-sm"
+                className="text-primary-foreground/80 text-sm font-myriad"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5, duration: 0.6 }}
@@ -75,10 +75,10 @@ const AnimatedHeader = () => {
 
           {/* Navigation (Desktop) */}
           <nav className="flex items-center gap-2">
-            {[t('home'), t('courses')].map((item, index) => (
+            {[t('home'), t('courses'), 'لوحة التحكم'].map((item, index) => (
               <motion.a
                 key={item}
-                href={item === t('courses') ? '/courses' : '/'}
+                href={item === t('courses') ? '/courses' : item === 'لوحة التحكم' ? '/admin' : '/'}
                 className={`relative px-6 py-3 rounded-full font-medium transition-all duration-300 group overflow-hidden ${
                   isChoco 
                     ? 'text-primary-foreground/90 hover:text-primary-foreground bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/30' 
@@ -181,6 +181,27 @@ const AnimatedHeader = () => {
               whileTap={{ scale: 0.95 }}
             >
               <GraduationCap className="h-5 w-5" />
+              <motion.div
+                className={`absolute inset-0 ${isChoco ? 'bg-white/20' : 'bg-white/10'} opacity-0 group-hover:opacity-100 rounded-full`}
+                initial={false}
+                transition={{ duration: 0.3 }}
+              />
+            </motion.a>
+
+            <motion.a
+              href="/admin"
+              className={`relative p-3 rounded-full transition-all duration-300 group overflow-hidden ${
+                isChoco 
+                  ? 'text-primary-foreground/90 hover:text-primary-foreground bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/30' 
+                  : 'text-white/90 hover:text-white bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/25'
+              } backdrop-blur-sm shadow-lg hover:shadow-xl`}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.85, duration: 0.5 }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Settings className="h-5 w-5" />
               <motion.div
                 className={`absolute inset-0 ${isChoco ? 'bg-white/20' : 'bg-white/10'} opacity-0 group-hover:opacity-100 rounded-full`}
                 initial={false}

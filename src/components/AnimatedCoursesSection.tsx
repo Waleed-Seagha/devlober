@@ -3,7 +3,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Clock, Users, Star, BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import CourseDetailsModal from './CourseDetailsModal';
+import { useEffect, useState } from 'react';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export interface Course {
   id: number;
@@ -18,7 +21,7 @@ export interface Course {
 
 // TODO: استبدل هذه البيانات الافتراضية ببيانات الكورسات الحقيقية
 // يمكن ربطها بقاعدة بيانات أو CMS لإدارة محتوى الكورسات
-export const courses: Course[] = [
+const staticCourses: Course[] = [
   {
     id: 1,
     title: "أساسيات التصميم المعماري",
@@ -142,6 +145,25 @@ export const courses: Course[] = [
 ];
 
 const AnimatedCoursesSection = () => {
+  const [dbCourses, setDbCourses] = useState<Course[]>(staticCourses);
+
+  useEffect(() => {
+    (async () => {
+      if (!isSupabaseConfigured) return;
+      const { data, error } = await supabase.from('courses').select('id,title,description,duration,students,rating,level,price');
+      if (!error && data) {
+        if (data.length === 0) {
+          // seed from static
+          const rows = staticCourses.map(c => ({ title: c.title, description: c.description, duration: c.duration, students: c.students, rating: c.rating, level: c.level, price: c.price }));
+          await supabase.from('courses').insert(rows);
+          const { data: after } = await supabase.from('courses').select('id,title,description,duration,students,rating,level,price');
+          if (after) setDbCourses(after as Course[]);
+        } else {
+          setDbCourses(data as Course[]);
+        }
+      }
+    })();
+  }, []);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -209,7 +231,7 @@ const AnimatedCoursesSection = () => {
         initial="hidden"
         animate="visible"
       >
-        {courses.map((course, index) => (
+        {dbCourses.map((course, index) => (
           <motion.div
             key={course.id}
             variants={itemVariants}
@@ -260,16 +282,18 @@ const AnimatedCoursesSection = () => {
                 </CardDescription>
                 <div className="flex items-center justify-between">
                   <span className="text-3xl font-bold text-primary-foreground">{course.price}</span>
-                  <CourseDetailsModal course={course}>
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold">
-                        عرض التفاصيل
-                      </Button>
-                    </motion.div>
-                  </CourseDetailsModal>
+                  <div className="grid grid-cols-2 gap-2">
+                    <CourseDetailsModal course={course}>
+                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                        <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold w-full">
+                          عرض سريع
+                        </Button>
+                      </motion.div>
+                    </CourseDetailsModal>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link to={`/courses/${encodeURIComponent(String(course.id))}`}>تفاصيل</Link>
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>

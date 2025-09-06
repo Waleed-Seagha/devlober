@@ -36,6 +36,25 @@ All shadcn/ui components have been downloaded under `@/components/ui`.
 - Import components from `@/components/ui` in your React components
 - Customize the UI by modifying the Tailwind configuration
 
+## Supabase (Optional)
+
+To enable real database CRUD and cloud storage:
+
+1. Create a project at `https://supabase.com`.
+2. Copy Project URL and anon public key.
+3. Create a Storage bucket named `media` (public).
+4. Create Postgres tables:
+   - `projects(id uuid primary key default gen_random_uuid(), title text, category text, date text)`
+   - `courses(id uuid primary key default gen_random_uuid(), name text, level text)`
+5. Add a `.env` file based on `.env.example`.
+
+```
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+If env vars are present, the Admin Dashboard will use Supabase for CRUD and uploads; otherwise it falls back to localStorage.
+
 ## Note
 
 The `@/` path alias points to the `src/` directory

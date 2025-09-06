@@ -15,6 +15,14 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        'baskerville': ['Baskerville Old Face', 'Times New Roman', 'serif'],
+        'myriad': ['Myriad Arabic', 'Arial', 'sans-serif'],
+        'sans': ['Baskerville Old Face', 'Myriad Arabic', 'Times New Roman', 'serif'],
+        'serif': ['Baskerville Old Face', 'Times New Roman', 'serif'],
+        'display': ['Baskerville Old Face', 'Times New Roman', 'serif'],
+        'body': ['Myriad Arabic', 'Arial', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -50,7 +58,7 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
+          background: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
           primary: "hsl(var(--sidebar-primary))",
           "primary-foreground": "hsl(var(--sidebar-primary-foreground))",

@@ -1,127 +1,169 @@
-import { useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, OrbitControls, Edges, Text } from '@react-three/drei';
-import type { Group } from 'three';
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 
 type LogoCubeProps = {
   companyName?: string;
-  height?: number;
+  size?: number;
 };
 
-function SpinningCube({ companyName = 'xbuild' }: { companyName?: string }) {
-  const groupRef = useRef<Group>(null);
-  const [hovered, setHovered] = useState(false);
-  const targetRotation = useRef<[number, number]>([0.35, 0.6]);
+export default function LogoCube({ companyName = 'xbuild', size = 120 }: LogoCubeProps) {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isMoving, setIsMoving] = useState(false);
 
-  useFrame((state, delta) => {
-    const group = groupRef.current;
-    if (!group) return;
-    // Smoothly follow target rotation
-    group.rotation.x += (targetRotation.current[0] - group.rotation.x) * 3 * delta;
-    group.rotation.y += (targetRotation.current[1] - group.rotation.y) * 3 * delta;
-    // Subtle idle rotation
-    if (!hovered) {
-      group.rotation.y += 0.2 * delta;
-    }
-  });
+  useEffect(() => {
+    const moveCube = () => {
+      if (isMoving) return;
+      
+      setIsMoving(true);
+      const newX = Math.random() * (window.innerWidth - size);
+      const newY = Math.random() * (window.innerHeight - size);
+      
+      setPosition({ x: newX, y: newY });
+      
+      setTimeout(() => setIsMoving(false), 2000);
+    };
 
-  const onPointerMove = (e: any) => {
-    setHovered(true);
-    const x = (e.uv?.x ?? 0.5) * 2 - 1;
-    const y = (e.uv?.y ?? 0.5) * 2 - 1;
-    targetRotation.current = [y * -0.6, x * 0.8];
-  };
-
-  const onPointerLeave = () => {
-    setHovered(false);
-  };
+    const interval = setInterval(moveCube, 8000);
+    return () => clearInterval(interval);
+  }, [size, isMoving]);
 
   return (
-    <group ref={groupRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
-      <mesh>
-        <boxGeometry args={[2, 2, 2]} />
-        <meshPhysicalMaterial
-          color="black"
-          metalness={0.9}
-          roughness={0.2}
-          clearcoat={1}
-          reflectivity={1}
-        />
-        <Edges threshold={15} color="#ffffff" />
-      </mesh>
-
-      {/* Text on faces */}
-      {/* Front */}
-      <Text
-        position={[0, 0, 1.02]}
-        fontSize={0.45}
-        color="white"
-        anchorX="center"
-        anchorY="middle"
-        outlineWidth={0.005}
-        outlineColor="rgba(255,255,255,0.4)"
-      >
-        {companyName}
-      </Text>
-      {/* Back */}
-      <Text
-        position={[0, 0, -1.02]}
-        rotation={[0, Math.PI, 0]}
-        fontSize={0.45}
-        color="white"
-        anchorX="center"
-        anchorY="middle"
-        outlineWidth={0.005}
-        outlineColor="rgba(255,255,255,0.4)"
-      >
-        {companyName}
-      </Text>
-      {/* Right */}
-      <Text
-        position={[1.02, 0, 0]}
-        rotation={[0, -Math.PI / 2, 0]}
-        fontSize={0.45}
-        color="white"
-        anchorX="center"
-        anchorY="middle"
-        outlineWidth={0.005}
-        outlineColor="rgba(255,255,255,0.4)"
-      >
-        {companyName}
-      </Text>
-      {/* Left */}
-      <Text
-        position={[-1.02, 0, 0]}
-        rotation={[0, Math.PI / 2, 0]}
-        fontSize={0.45}
-        color="white"
-        anchorX="center"
-        anchorY="middle"
-        outlineWidth={0.005}
-        outlineColor="rgba(255,255,255,0.4)"
-      >
-        {companyName}
-      </Text>
-    </group>
-  );
-}
-
-export default function LogoCube({ companyName = 'xbuild', height = 280 }: LogoCubeProps) {
-  return (
-    <div className="rounded-2xl overflow-hidden border border-border shadow-2xl"
-      style={{ width: 340, height }}
+    <motion.div
+      className="fixed z-40 pointer-events-none"
+      style={{
+        width: size,
+        height: size,
+        left: position.x,
+        top: position.y,
+      }}
+      animate={{
+        x: [0, 20, -20, 0],
+        y: [0, -20, 20, 0],
+      }}
+      transition={{
+        duration: 4,
+        repeat: Infinity,
+        ease: "easeInOut"
+      }}
+      whileHover={{
+        scale: 1.2,
+        rotate: 360,
+        transition: { duration: 0.6 }
+      }}
     >
-      <Canvas camera={{ position: [4, 3, 5], fov: 45 }} dpr={[1, 2]}>
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[5, 6, 4]} intensity={1.2} />
-        <SpinningCube companyName={companyName} />
-        <Environment background={false}>
-          <ambientLight intensity={0.4} />
-          <pointLight position={[10, 10, 10]} intensity={0.8} />
-        </Environment>
-        <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.1} />
-      </Canvas>
-    </div>
+      <div className="relative w-full h-full">
+        {/* 3D Cube using CSS */}
+        <motion.div
+          className="relative w-full h-full"
+          style={{
+            transformStyle: 'preserve-3d',
+            transform: 'rotateX(-15deg) rotateY(15deg)',
+          }}
+          animate={{
+            rotateX: [-15, 15, -15],
+            rotateY: [15, -15, 15],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+        >
+          {/* Front Face */}
+          <motion.div
+            className="absolute w-full h-full bg-black border-2 border-white flex items-center justify-center"
+            style={{
+              transform: 'translateZ(60px)',
+            }}
+            whileHover={{
+              scale: 1.1,
+              backgroundColor: '#1a1a1a',
+            }}
+          >
+            <span className="text-white text-sm font-bold font-baskerville">
+              {companyName}
+            </span>
+          </motion.div>
+
+          {/* Back Face */}
+          <motion.div
+            className="absolute w-full h-full bg-black border-2 border-white flex items-center justify-center"
+            style={{
+              transform: 'translateZ(-60px) rotateY(180deg)',
+            }}
+          >
+            <span className="text-white text-sm font-bold font-baskerville">
+              {companyName}
+            </span>
+          </motion.div>
+
+          {/* Right Face */}
+          <motion.div
+            className="absolute w-full h-full bg-gray-800 border-2 border-white flex items-center justify-center"
+            style={{
+              transform: 'translateX(60px) rotateY(90deg)',
+            }}
+          >
+            <span className="text-white text-sm font-bold font-baskerville">
+              {companyName}
+            </span>
+          </motion.div>
+
+          {/* Left Face */}
+          <motion.div
+            className="absolute w-full h-full bg-gray-800 border-2 border-white flex items-center justify-center"
+            style={{
+              transform: 'translateX(-60px) rotateY(-90deg)',
+            }}
+          >
+            <span className="text-white text-sm font-bold font-baskerville">
+              {companyName}
+            </span>
+          </motion.div>
+
+          {/* Top Face */}
+          <motion.div
+            className="absolute w-full h-full bg-gray-900 border-2 border-white flex items-center justify-center"
+            style={{
+              transform: 'translateY(-60px) rotateX(90deg)',
+            }}
+          >
+            <span className="text-white text-sm font-bold font-baskerville">
+              {companyName}
+            </span>
+          </motion.div>
+
+          {/* Bottom Face */}
+          <motion.div
+            className="absolute w-full h-full bg-gray-900 border-2 border-white flex items-center justify-center"
+            style={{
+              transform: 'translateY(60px) rotateX(-90deg)',
+            }}
+          >
+            <span className="text-white text-sm font-bold font-baskerville">
+              {companyName}
+            </span>
+          </motion.div>
+        </motion.div>
+
+        {/* Glow Effect */}
+        <motion.div
+          className="absolute inset-0 rounded-lg"
+          style={{
+            boxShadow: '0 0 30px rgba(255, 255, 255, 0.3)',
+            filter: 'blur(20px)',
+          }}
+          animate={{
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      </div>
+    </motion.div>
   );
 }
 

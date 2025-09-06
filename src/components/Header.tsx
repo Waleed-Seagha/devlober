@@ -12,6 +12,7 @@ const Header = () => {
           <nav className="hidden md:flex space-x-8 space-x-reverse">
             <a href="/" className="text-muted-foreground hover:text-foreground transition-colors">{t('home')}</a>
             <a href="/courses" className="text-muted-foreground hover:text-foreground transition-colors">{t('courses')}</a>
+            <a href="/admin" className="text-muted-foreground hover:text-foreground transition-colors">لوحة التحكم</a>
           </nav>
           <div className="flex items-center space-x-4 space-x-reverse order-first">
             <div className="bg-primary p-3 rounded-lg">

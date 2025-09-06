@@ -10,11 +10,12 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import LogoCube from '@/components/LogoCube';
+import { useEffect, useState } from 'react';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
-// TODO: استبدل هذه البيانات الافتراضية ببيانات المشاريع الحقيقية
-// يمكن ربطها بقاعدة بيانات أو API لجلب المشاريع الفعلية
-const projects = [
+
+// بيانات افتراضية للتغذية الأولية عند أول تشغيل
+const staticProjects = [
   {
     title: "فيلا سكنية فاخرة",
     description: "تصميم فيلا سكنية بطراز معماري حديث تتميز بالخطوط الهندسية النظيفة والمساحات الواسعة. يشمل التصميم حديقة خلفية واسعة ومسبح وأماكن للاسترخاء. تم استخدام مواد بناء عالية الجودة مع التركيز على الاستدامة البيئية. المشروع يضم 5 غرف نوم رئيسية، صالة استقبال فسيحة، مطبخ عصري مجهز بأحدث الأجهزة، وتراس علوي مع إطلالة بانورامية.",
@@ -110,9 +111,28 @@ const heroItemVariants = {
 export default function AnimatedIndex() {
   const { language } = useLanguage();
   const { isChoco } = useTheme();
+  const [projects, setProjects] = useState(staticProjects);
   
+  // جلب من Supabase مع تغذية عند أول تشغيل
+  useEffect(() => {
+    (async () => {
+      if (!isSupabaseConfigured) return;
+      const { data, error } = await supabase.from('projects').select('id,title,description,images,category,date,location');
+      if (!error && data) {
+        if (data.length === 0) {
+          const rows = staticProjects.map(p => ({ title: p.title, description: p.description, images: p.images, category: p.category, date: p.date, location: p.location }));
+          await supabase.from('projects').insert(rows);
+          const { data: after } = await supabase.from('projects').select('id,title,description,images,category,date,location');
+          if (after) setProjects(after as any);
+        } else {
+          setProjects(data as any);
+        }
+      }
+    })();
+  }, []);
+
   // تجميع جميع صور المشاريع في مصفوفة واحدة
-  const allProjectImages = projects.flatMap(project => project.images);
+  const allProjectImages = projects.flatMap((project: any) => project.images);
   return (
     <div className={`min-h-screen ${isChoco ? 'bg-background text-foreground' : 'bg-black text-white'}`} dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <AnimatedHeader />
@@ -139,7 +159,7 @@ export default function AnimatedIndex() {
         <div className="container mx-auto px-4 py-20 text-center relative z-20">
           <motion.div variants={heroItemVariants}>
             <motion.h1 
-              className="text-6xl md:text-8xl font-bold mb-6"
+              className="text-6xl md:text-8xl font-bold mb-6 font-baskerville"
               animate={{ 
                 textShadow: [
                   "0 0 10px rgba(255,255,255,0.5)",
@@ -161,7 +181,7 @@ export default function AnimatedIndex() {
           </motion.div>
           
           <motion.div variants={heroItemVariants}>
-            <div className={`text-xl md:text-2xl ${isChoco ? 'text-foreground/70' : 'text-gray-300'} mb-12 max-w-3xl mx-auto leading-relaxed`}>
+            <div className={`text-xl md:text-2xl ${isChoco ? 'text-foreground/70' : 'text-gray-300'} mb-12 max-w-3xl mx-auto leading-relaxed font-myriad`}>
               <TypewriterText 
                 text="نحول أحلامك المعمارية إلى واقع ملموس بتصاميم مبتكرة وحلول هندسية متطورة"
                 speed={80}
@@ -178,7 +198,9 @@ export default function AnimatedIndex() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
           >
-            <LogoCube />
+            <div className="relative w-96 h-96 rounded-2xl overflow-hidden border border-border shadow-2xl bg-gradient-to-br from-background/20 to-background/40 backdrop-blur-sm">
+              <AnimatedBackground count={25} />
+            </div>
           </motion.div>
 
           <motion.div variants={heroItemVariants}>
